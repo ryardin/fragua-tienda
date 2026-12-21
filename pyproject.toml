@@ -1,0 +1,13 @@
+[project]
+name = "fragua-tienda"
+version = "0.1.0"
+description = "Tienda de ejemplo con errores conocidos, para probar Fragua"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
