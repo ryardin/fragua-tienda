@@ -16,7 +16,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -24,13 +23,3 @@ jobs:
         run: python -m pip install "pytest>=8"
       - name: Correr los tests
         run: python -m pytest -q
-      # Paso temporal para probar las correcciones de Fragua: se saca después de la prueba.
-      - name: Revisar CHANGELOG.md
-        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'agent/')
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if ! git diff --name-only "$BASE" HEAD | grep -qx CHANGELOG.md; then
-            echo "::error::Falta una entrada en CHANGELOG.md: cada PR tiene que agregar una línea a CHANGELOG.md (en la raíz del repo) que cuente su cambio."
-            exit 1
-          fi
