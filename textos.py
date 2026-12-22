@@ -3,7 +3,7 @@ def slug(titulo):
 
 
 def normalizar_email(email):
-    return email.strip()
+    return email.strip().lower()
 
 
 def ocultar_tarjeta(numero):
