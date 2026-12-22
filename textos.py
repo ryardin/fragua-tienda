@@ -1,5 +1,5 @@
 def slug(titulo):
-    return titulo.lower().replace(" ", "-")
+    return "-".join(titulo.lower().split())
 
 
 def normalizar_email(email):

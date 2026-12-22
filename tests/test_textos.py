@@ -5,6 +5,11 @@ def test_slug():
     assert slug("Mate Grande") == "mate-grande"
 
 
+def test_slug_sin_guiones_repetidos_ni_en_los_bordes():
+    assert slug("Mate  de Madera ") == "mate-de-madera"
+    assert slug("  Mate\tGrande  ") == "mate-grande"
+
+
 def test_normalizar_email_saca_espacios():
     assert normalizar_email("  ana@mail.com ") == "ana@mail.com"
 
