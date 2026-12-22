@@ -7,7 +7,7 @@ def normalizar_email(email):
 
 
 def ocultar_tarjeta(numero):
-    return "*" * (len(numero) - 4) + numero[:4]
+    return "*" * (len(numero) - 4) + numero[-4:]
 
 
 def formatear_monto(valor):
