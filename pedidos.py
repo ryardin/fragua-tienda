@@ -17,4 +17,4 @@ def cancelable(estado):
 
 
 def vencido(creado, hoy, plazo):
-    return (hoy - creado).days >= plazo
+    return (hoy - creado).days > plazo

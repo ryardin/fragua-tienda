@@ -21,3 +21,11 @@ def test_un_pedido_viejo_esta_vencido():
 
 def test_un_pedido_de_hoy_no_esta_vencido():
     assert not vencido(date(2026, 1, 1), date(2026, 1, 1), 3)
+
+
+def test_el_ultimo_dia_del_plazo_no_esta_vencido():
+    assert not vencido(date(2026, 1, 1), date(2026, 1, 4), 3)
+
+
+def test_el_dia_siguiente_al_plazo_esta_vencido():
+    assert vencido(date(2026, 1, 1), date(2026, 1, 5), 3)
