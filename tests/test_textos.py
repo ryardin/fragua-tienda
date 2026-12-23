@@ -14,4 +14,8 @@ def test_ocultar_tarjeta_mantiene_el_largo():
 
 
 def test_iniciales():
-    assert iniciales("Ana Paz") == "AP"
+    assert iniciales("Ana Paz") == "A.P."
+
+
+def test_iniciales_en_minuscula():
+    assert iniciales("ana maría paz") == "A.M.P."

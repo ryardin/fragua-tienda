@@ -15,4 +15,4 @@ def formatear_monto(valor):
 
 
 def iniciales(nombre):
-    return "".join(parte[0] for parte in nombre.split(" ")).upper()
+    return "".join(parte[0] + "." for parte in nombre.split(" ")).upper()
